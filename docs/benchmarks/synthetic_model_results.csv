@@ -1,0 +1,6 @@
+Model,CV Accuracy (%),CV Accuracy SD (pp),CV F1 (%),Test Accuracy (%),Test Precision (%),Test Recall (%),Test F1 (%),Training (ms),Single Inference (ms),Batch Inference (ms),Model Size (KB)
+Majority Class Baseline,33.35,0.03,16.67,33.33,11.11,33.33,16.67,1.429,0.244,0.258,1.38
+Gaussian Naive Bayes,69.32,1.26,68.87,67.83,67.06,67.83,67.29,1.939,0.277,0.298,1.74
+Logistic Regression,69.65,2.02,69.54,67.67,67.23,67.67,67.41,3.712,0.264,0.284,1.73
+Decision Tree,65.11,3.11,64.8,65.5,64.41,65.5,64.67,4.824,0.276,0.3,29.26
+Random Forest,68.95,2.75,68.76,66.17,65.54,66.17,65.77,226.14,2.543,7.116,4858.31

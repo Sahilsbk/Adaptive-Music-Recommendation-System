@@ -1,0 +1,63 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+client_secret*.json
+credentials*.json
+token*.json
+secrets.toml
+
+# Authentication and application cache
+.cache
+.cache/
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Machine learning artifacts
+*.pkl
+*.joblib
+*.h5
+*.keras
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# System and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Local source code backups
+*.bak
+*.backup
+*.original-backup
+
+# Additional virtual environments
+.venv*/
+
+# Local test and generated artifacts
+models/
+.coverage
+htmlcov/
+
+# Legacy environment dependency snapshot
+requirements-legacy.txt
+
+# Dependency backup
+requirements-pre-numpy-fix.txt

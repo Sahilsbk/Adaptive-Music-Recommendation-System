@@ -1,0 +1,135 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram name="Architecture" id="mrs">
+    <mxGraphModel dx="1918" dy="1693" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ffffff;fontColor=#172033;fontSize=15;spacing=8;" value="Adaptive Music Recommendation System — Architecture" vertex="1">
+          <mxGeometry height="55" width="840" x="360" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="hr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#172033;fontSize=15;spacing=8;" value="Google Fit OAuth / manual heart rate" vertex="1">
+          <mxGeometry height="75" width="260" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="inputs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#172033;fontSize=15;spacing=8;" value="Age + DASS-21 stress subscale + manually entered watch stress" vertex="1">
+          <mxGeometry height="75" width="330" x="330" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="-nz1h-52mcBqM8ZHszCH-7" edge="1" parent="1" source="genre" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="spotify">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="497.5" />
+            </Array>
+            <mxPoint x="810" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="genre" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#172033;fontSize=15;spacing=8;" value="Genre preference" vertex="1">
+          <mxGeometry height="75" width="220" x="700" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="label" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#172033;fontSize=15;spacing=8;" value="Self-reported mood (training label)" vertex="1">
+          <mxGeometry height="75" width="300" x="1040" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="prep" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#172033;fontSize=15;spacing=8;" value="Input processing / stress normalization" vertex="1">
+          <mxGeometry height="75" width="360" x="240" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="predict" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172033;fontSize=15;spacing=8;" value="Random Forest prediction / rule-based fallback" vertex="1">
+          <mxGeometry height="75" width="360" x="240" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="spotify" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccfbf1;strokeColor=#0d9488;fontColor=#172033;fontSize=15;spacing=8;" value="Spotify API track search" vertex="1">
+          <mxGeometry height="75" width="360" x="240" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="bandit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#172033;fontSize=15;spacing=8;" value="Epsilon-greedy contextual bandit (mood, genre, track ID)" vertex="1">
+          <mxGeometry height="85" width="360" x="40" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="fallback" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#172033;fontSize=15;spacing=8;" value="Spotify search-link fallback" vertex="1">
+          <mxGeometry height="85" width="260" x="470" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="listen" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#172033;fontSize=15;spacing=8;" value="Recommendations / listening session" vertex="1">
+          <mxGeometry height="70" width="360" x="240" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="feedback" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#172033;fontSize=15;spacing=8;" value="After-listening inputs / binary reward" vertex="1">
+          <mxGeometry height="80" width="360" x="240" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccfbf1;strokeColor=#0d9488;fontColor=#172033;fontSize=15;spacing=8;" value="MongoDB feedback collection" vertex="1">
+          <mxGeometry height="80" width="300" x="790" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="q" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;fontColor=#172033;fontSize=15;spacing=8;" value="MongoDB track Q-values / reward update (identified tracks only)" vertex="1">
+          <mxGeometry height="85" width="320" x="790" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="train" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172033;fontSize=15;spacing=8;" value="Validate training data / stratified split / Random Forest training and holdout evaluation" vertex="1">
+          <mxGeometry height="105" width="350" x="1170" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="model" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172033;fontSize=15;spacing=8;" value="Joblib model persistence" vertex="1">
+          <mxGeometry height="75" width="350" x="1170" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="hr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="prep" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="inputs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="prep" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="prep" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="predict" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="predict" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="spotify" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="spotify" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="bandit" value="Tracks returned">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="spotify" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="fallback" value="Unavailable / empty">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="bandit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="listen" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="fallback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="listen" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="listen" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="feedback" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="feedback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="db" value="Save feedback">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="label" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;dashed=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="db" value="Session label">
+          <mxGeometry relative="1" x="-0.0239" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="870" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="q" value="After successful save; valid track ID">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="q" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;dashed=1;" target="bandit" value="Learned values">
+          <mxGeometry relative="1" x="-0.0347" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="632.5" />
+              <mxPoint x="780" y="580" />
+              <mxPoint x="320" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="train" value="After successful save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="train" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;" target="model" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748b;fontSize=12;dashed=1;" value="Load trained pipeline">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1170" y="378" as="sourcePoint" />
+            <mxPoint x="600.0000000000001" y="378" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="OYX2_lwnrSFxE7uKZ0iD" name="Page-2">
+    <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
